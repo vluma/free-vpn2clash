@@ -13,6 +13,13 @@ mode: Rule
 name: free-VPN
 port: 7890
 proxies:
+- cipher: chacha20-ietf-poly1305
+  name: SS - raw.githubusercontent.com
+  password: 0b4bee77-b37c-42ea-b01e-572aa3422195
+  port: 6666
+  server: 54.199.8.75
+  type: ss
+  udp: true
 - alterId: 0
   cipher: auto
   name: end-gfw.com - raw.githubusercontent.com
@@ -29,13 +36,6 @@ proxies:
     headers:
       Host: end-gfw.com
     path: /
-- cipher: chacha20-ietf-poly1305
-  name: SS - raw.githubusercontent.com
-  password: 0b4bee77-b37c-42ea-b01e-572aa3422195
-  port: 6666
-  server: 43.203.241.196
-  type: ss
-  udp: true
 - name: Trojan - raw.githubusercontent.com
   password: 0b4bee77-b37c-42ea-b01e-572aa3422195
   port: 6668
@@ -48,7 +48,7 @@ proxies:
   name: SS - raw.githubusercontent.com1
   password: 0b4bee77-b37c-42ea-b01e-572aa3422195
   port: 6666
-  server: 54.199.8.75
+  server: 43.203.241.196
   type: ss
   udp: true
 - alterId: 0
@@ -75,8 +75,49 @@ proxies:
   skip-cert-verify: false
   type: trojan
   udp: false
-- client-fingerprint: chrome
+- client-fingerprint: firefox
   name: VLESS - FreeProxyGo
+  network: tcp
+  port: 8443
+  reality-opts:
+    public-key: 17-fqcIIoH1zjdxdokN-V7uOGx4aHzggiApZKyLXqQM
+    short-id: c41e35299956dfb4
+  server: 217.60.57.76
+  servername: glyphs.larchstatic.com
+  skip-cert-verify: true
+  tls: true
+  type: vless
+  udp: false
+  uuid: d6f86ea2-e932-4ee8-aa54-e5203d42c173
+- client-fingerprint: firefox
+  name: VLESS - FreeProxyGo1
+  network: tcp
+  port: 443
+  reality-opts:
+    public-key: kAfKLqqj_z-eC7IuDGnXxwnWTtYoGlgOEjuC7efcCnA
+    short-id: 72e12fcf01e0bd79
+  server: 83.141.95.172
+  servername: da5d47t.ch5.h1clayd.click
+  skip-cert-verify: true
+  tls: true
+  type: vless
+  udp: false
+  uuid: e894c08a-fecc-46f5-bf03-c95d0274c79d
+- client-fingerprint: firefox
+  name: VLESS - FreeProxyGo2
+  network: tcp
+  port: 443
+  reality-opts:
+    public-key: cEapNjAtrnPz_dCSziCJVvXJf2Mq_FtY5UabpQFmI0w
+    short-id: 449f801b009f33f4
+  server: 83.141.73.90
+  servername: e293c7t.us6.h1clayd.click
+  skip-cert-verify: true
+  tls: true
+  type: vless
+  udp: false
+  uuid: e894c08a-fecc-46f5-bf03-c95d0274c79d
+- name: VLESS - FreeProxyGo4
   network: tcp
   port: 443
   reality-opts:
@@ -89,46 +130,33 @@ proxies:
   type: vless
   udp: false
   uuid: a7595994-695d-484e-bfcb-e9fbb73cfa39
-- name: VLESS - FreeProxyGo1
-  network: ws
-  port: 443
-  server: xray-dmr3b3hy-calm-maple-7.cloady.io
-  servername: xray-dmr3b3hy-calm-maple-7.cloady.io
-  skip-cert-verify: true
-  tls: true
-  type: vless
-  udp: false
-  uuid: 06a5afa1-2bbc-a5d1-1770-becd1089c636
-  ws-opts: {}
-- client-fingerprint: firefox
-  name: VLESS - FreeProxyGo2
-  network: tcp
+- http-opts:
+    headers:
+      Host: 31.58.191.93
+    method: GET
+    path:
+    - '%2F'
+  name: VLESS - FreeProxyGo5
+  network: http
   port: 443
   reality-opts:
-    public-key: VZS639V1i-35g7VXb9EoTYL-Srm7858sxcvFAunncmA
-    short-id: 8d0d0679f42ffd98
-  server: 196.196.148.76
-  servername: 8a2e72t.nl20.h1clayd.shop
+    public-key: 0MSoevDfxrS1SB5IVdzFT2sMmicWY3Q1FjgZWbqsvXo
+    short-id: 3b1a6acf74e481e7
+  server: 31.58.191.93
+  servername: n4.fernstatic.com
   skip-cert-verify: true
   tls: true
   type: vless
   udp: false
-  uuid: 4201786b-d99b-4147-a5f0-20d47acddb81
-- cipher: aes-256-gcm
-  name: SS - FreeProxyGo
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 202.50.253.36
-  type: ss
-  udp: true
+  uuid: ad295072-0049-4981-a9aa-6314c43e87e5
 proxy-groups:
 - name: FREE-PROXY
   proxies:
   - AUTO-SWITCH
   - raw.githubusercontent.com
   - Github - junjun266/FreeProxyGo
-  - end-gfw.com - raw.githubusercontent.com
   - SS - raw.githubusercontent.com
+  - end-gfw.com - raw.githubusercontent.com
   - Trojan - raw.githubusercontent.com
   - SS - raw.githubusercontent.com1
   - end-gfw.com - raw.githubusercontent.com1
@@ -136,13 +164,14 @@ proxy-groups:
   - VLESS - FreeProxyGo
   - VLESS - FreeProxyGo1
   - VLESS - FreeProxyGo2
-  - SS - FreeProxyGo
+  - VLESS - FreeProxyGo4
+  - VLESS - FreeProxyGo5
   type: select
 - interval: 300
   name: AUTO-SWITCH
   proxies:
-  - end-gfw.com - raw.githubusercontent.com
   - SS - raw.githubusercontent.com
+  - end-gfw.com - raw.githubusercontent.com
   - Trojan - raw.githubusercontent.com
   - SS - raw.githubusercontent.com1
   - end-gfw.com - raw.githubusercontent.com1
@@ -150,14 +179,15 @@ proxy-groups:
   - VLESS - FreeProxyGo
   - VLESS - FreeProxyGo1
   - VLESS - FreeProxyGo2
-  - SS - FreeProxyGo
+  - VLESS - FreeProxyGo4
+  - VLESS - FreeProxyGo5
   tolerance: 50
   type: url-test
   url: http://www.gstatic.com/generate_204
 - name: raw.githubusercontent.com
   proxies:
-  - end-gfw.com - raw.githubusercontent.com
   - SS - raw.githubusercontent.com
+  - end-gfw.com - raw.githubusercontent.com
   - Trojan - raw.githubusercontent.com
   - SS - raw.githubusercontent.com1
   - end-gfw.com - raw.githubusercontent.com1
@@ -168,7 +198,8 @@ proxy-groups:
   - VLESS - FreeProxyGo
   - VLESS - FreeProxyGo1
   - VLESS - FreeProxyGo2
-  - SS - FreeProxyGo
+  - VLESS - FreeProxyGo4
+  - VLESS - FreeProxyGo5
   type: select
 rule-providers: {}
 rules:
