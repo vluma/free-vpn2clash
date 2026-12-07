@@ -21,13 +21,6 @@ proxies:
   skip-cert-verify: false
   type: trojan
   udp: false
-- cipher: chacha20-ietf-poly1305
-  name: SS - raw.githubusercontent.com
-  password: 0b4bee77-b37c-42ea-b01e-572aa3422195
-  port: 6666
-  server: 43.203.241.196
-  type: ss
-  udp: true
 - alterId: 0
   cipher: auto
   name: end-gfw.com - raw.githubusercontent.com
@@ -44,6 +37,13 @@ proxies:
     headers:
       Host: end-gfw.com
     path: /
+- cipher: chacha20-ietf-poly1305
+  name: SS - raw.githubusercontent.com
+  password: 0b4bee77-b37c-42ea-b01e-572aa3422195
+  port: 6666
+  server: 43.203.241.196
+  type: ss
+  udp: true
 - name: Trojan - raw.githubusercontent.com1
   password: 0b4bee77-b37c-42ea-b01e-572aa3422195
   port: 6668
@@ -75,24 +75,20 @@ proxies:
   server: 54.199.8.75
   type: ss
   udp: true
-- alpn:
-  - h3
-  http-opts:
-    headers:
-      Host: cccc.88-02.kdns.fr
-    method: GET
-    path:
-    - '%2FczTFOTUIUFby5SWG0UxqQZDet5H'
+- client-fingerprint: firefox
   name: VLESS - FreeProxyGo
-  network: http
+  network: tcp
   port: 443
-  server: cccc.88-02.kdns.fr
-  servername: cccc.88-02.kdns.fr
+  reality-opts:
+    public-key: 9XQoqN7-WFqEQyy7qCfnduEISTbInIc3O-JOCB7PM2w
+    short-id: 81aa48dc17a132ee
+  server: 196.242.3.9
+  servername: c12d96t.es7.h1clayd.click
   skip-cert-verify: true
   tls: true
   type: vless
   udp: false
-  uuid: 33275620-4a54-4c21-b7e2-4297f07ee92d
+  uuid: e3a5bf36-5607-4fc7-bd56-a11d335e204b
 - name: VLESS - FreeProxyGo1
   network: ws
   port: 443
@@ -120,8 +116,8 @@ proxy-groups:
   - raw.githubusercontent.com
   - Github - junjun266/FreeProxyGo
   - Trojan - raw.githubusercontent.com
-  - SS - raw.githubusercontent.com
   - end-gfw.com - raw.githubusercontent.com
+  - SS - raw.githubusercontent.com
   - Trojan - raw.githubusercontent.com1
   - end-gfw.com - raw.githubusercontent.com1
   - SS - raw.githubusercontent.com1
@@ -133,8 +129,8 @@ proxy-groups:
   name: AUTO-SWITCH
   proxies:
   - Trojan - raw.githubusercontent.com
-  - SS - raw.githubusercontent.com
   - end-gfw.com - raw.githubusercontent.com
+  - SS - raw.githubusercontent.com
   - Trojan - raw.githubusercontent.com1
   - end-gfw.com - raw.githubusercontent.com1
   - SS - raw.githubusercontent.com1
@@ -147,8 +143,8 @@ proxy-groups:
 - name: raw.githubusercontent.com
   proxies:
   - Trojan - raw.githubusercontent.com
-  - SS - raw.githubusercontent.com
   - end-gfw.com - raw.githubusercontent.com
+  - SS - raw.githubusercontent.com
   - Trojan - raw.githubusercontent.com1
   - end-gfw.com - raw.githubusercontent.com1
   - SS - raw.githubusercontent.com1
