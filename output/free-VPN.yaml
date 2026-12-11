@@ -18,7 +18,7 @@ proxies:
   name: end-gfw.com - raw.githubusercontent.com
   network: ws
   port: 6868
-  server: 54.199.8.75
+  server: 43.203.241.196
   servername: baidu.com
   skip-cert-verify: true
   tls: false
@@ -36,20 +36,19 @@ proxies:
   server: 43.203.241.196
   type: ss
   udp: true
-- name: Trojan - raw.githubusercontent.com
+- cipher: chacha20-ietf-poly1305
+  name: SS - raw.githubusercontent.com1
   password: 0b4bee77-b37c-42ea-b01e-572aa3422195
-  port: 6668
+  port: 6666
   server: 54.199.8.75
-  servername: baidu.com#end-gfw.com
-  skip-cert-verify: false
-  type: trojan
-  udp: false
+  type: ss
+  udp: true
 - alterId: 0
   cipher: auto
   name: end-gfw.com - raw.githubusercontent.com1
   network: ws
   port: 6868
-  server: 43.203.241.196
+  server: 54.199.8.75
   servername: baidu.com
   skip-cert-verify: true
   tls: false
@@ -60,13 +59,14 @@ proxies:
     headers:
       Host: end-gfw.com
     path: /
-- cipher: chacha20-ietf-poly1305
-  name: SS - raw.githubusercontent.com1
+- name: Trojan - raw.githubusercontent.com
   password: 0b4bee77-b37c-42ea-b01e-572aa3422195
-  port: 6666
+  port: 6668
   server: 54.199.8.75
-  type: ss
-  udp: true
+  servername: baidu.com#end-gfw.com
+  skip-cert-verify: false
+  type: trojan
+  udp: false
 - name: Trojan - raw.githubusercontent.com1
   password: 0b4bee77-b37c-42ea-b01e-572aa3422195
   port: 6668
@@ -75,61 +75,78 @@ proxies:
   skip-cert-verify: false
   type: trojan
   udp: false
-- name: VLESS - FreeProxyGo
-  network: ws
+- client-fingerprint: firefox
+  grpc-opts:
+    grpc-service-name: 7b9452553f64
+  name: VLESS - FreeProxyGo
+  network: grpc
   port: 443
-  server: help1.digikala-aparat-zula.com
-  servername: wallweb8.pages.dev
+  reality-opts:
+    public-key: l9xUk5kMSafuW-cA6mn1lGqS4cgIL58RP-zv90C3j1s
+    short-id: 54a479e84023e8c0
+  server: 89.150.40.253
+  servername: c2a3fcg.de27.hopnode.icu
   skip-cert-verify: true
   tls: true
   type: vless
   udp: false
-  uuid: 20e565e1-3858-40bf-94e8-4ec9624fc985
-  ws-opts:
-    headers:
-      Host: wallweb8.pages.dev
-- http-opts:
-    method: GET
-    path:
-    - '%2Fassets%2Fnlrelay01%2F'
+  uuid: e3a5bf36-5607-4fc7-bd56-a11d335e204b
+- client-fingerprint: firefox
   name: VLESS - FreeProxyGo1
-  network: http
+  network: tcp
   port: 443
-  server: 201.34.142.108
-  servername: 201.34.142.108
+  reality-opts:
+    public-key: zb7e7wBLOKv3Ow-N1KB15TKVTB886ZPsigbK-25h0TA
+    short-id: ade1cf236f098397
+  server: 77.83.198.35
+  servername: 6a64d6t.pl5.hopnode.icu
   skip-cert-verify: true
   tls: true
   type: vless
   udp: false
-  uuid: 4777d90d-265b-4927-a0d1-63f36ed1421c
-- cipher: aes-256-gcm
-  name: SS - FreeProxyGo
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 202.50.253.36
-  type: ss
-  udp: true
-- name: Trojan - FreeProxyGo
-  password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
-  port: 20003
-  server: sclass-c2.catcat321.com
-  servername: hk.catxstar.com
-  skip-cert-verify: false
-  type: trojan
+  uuid: 69c4d58e-b232-4668-97d7-b43d96b739fb
+- client-fingerprint: firefox
+  name: VLESS - FreeProxyGo2
+  network: tcp
+  port: 443
+  reality-opts:
+    public-key: UAsWDaUPLWQszABVQZP4REXqUilr7ML7cuy0jE1ZvT8
+    short-id: a712c20c9ae9fc24
+  server: 212.2.36.103
+  servername: e9cc2et.se-p1.hopnode.icu
+  skip-cert-verify: true
+  tls: true
+  type: vless
   udp: false
+  uuid: 6b15d456-3843-411d-9812-da7a57df4e0a
+- client-fingerprint: edge
+  name: VLESS - FreeProxyGo3
+  network: tcp
+  port: 8443
+  reality-opts:
+    public-key: awCMX-oqu_IX--GT6zFN730RlDibgKpd6pRFqkZ9SGI
+    short-id: bcc28fb511500088
+  server: 179.253.160.59
+  servername: nl12.zelviroi.org
+  skip-cert-verify: true
+  tls: true
+  type: vless
+  udp: false
+  uuid: eba1353a-e926-476d-b92b-5370f85467be
 - alpn:
-  - http%2F1.1
-  name: Trojan - FreeProxyGo1
-  network: ws
-  password: vP%21XvZBNdw.e%2AddSgmH%21
-  port: 2096
-  server: 188.114.96.3
-  servername: n0q4XPrJ2D4X4PRCQ29L8JKCZd0.pAGES.dev
-  skip-cert-verify: false
-  type: trojan
+  - h2
+  grpc-opts:
+    grpc-service-name: 67h2o3erm0t9imsj
+  name: VLESS - FreeProxyGo4
+  network: grpc
+  port: 443
+  server: 187.55.160.52
+  servername: thistle-reach.cdn.cachefleet.com
+  skip-cert-verify: true
+  tls: true
+  type: vless
   udp: false
-  ws-opts:
-    path: '%2Ftr%2FZFttmjSqvda5ohOQ%3Fed%3D2560#US美国(ProxyGo免费节点分享)'
+  uuid: 7ea5cbf3-79eb-40f2-98d1-d50e51a6e3e5
 proxy-groups:
 - name: FREE-PROXY
   proxies:
@@ -138,30 +155,30 @@ proxy-groups:
   - Github - junjun266/FreeProxyGo
   - end-gfw.com - raw.githubusercontent.com
   - SS - raw.githubusercontent.com
-  - Trojan - raw.githubusercontent.com
-  - end-gfw.com - raw.githubusercontent.com1
   - SS - raw.githubusercontent.com1
+  - end-gfw.com - raw.githubusercontent.com1
+  - Trojan - raw.githubusercontent.com
   - Trojan - raw.githubusercontent.com1
   - VLESS - FreeProxyGo
   - VLESS - FreeProxyGo1
-  - SS - FreeProxyGo
-  - Trojan - FreeProxyGo
-  - Trojan - FreeProxyGo1
+  - VLESS - FreeProxyGo2
+  - VLESS - FreeProxyGo3
+  - VLESS - FreeProxyGo4
   type: select
 - interval: 300
   name: AUTO-SWITCH
   proxies:
   - end-gfw.com - raw.githubusercontent.com
   - SS - raw.githubusercontent.com
-  - Trojan - raw.githubusercontent.com
-  - end-gfw.com - raw.githubusercontent.com1
   - SS - raw.githubusercontent.com1
+  - end-gfw.com - raw.githubusercontent.com1
+  - Trojan - raw.githubusercontent.com
   - Trojan - raw.githubusercontent.com1
   - VLESS - FreeProxyGo
   - VLESS - FreeProxyGo1
-  - SS - FreeProxyGo
-  - Trojan - FreeProxyGo
-  - Trojan - FreeProxyGo1
+  - VLESS - FreeProxyGo2
+  - VLESS - FreeProxyGo3
+  - VLESS - FreeProxyGo4
   tolerance: 50
   type: url-test
   url: http://www.gstatic.com/generate_204
@@ -169,18 +186,18 @@ proxy-groups:
   proxies:
   - end-gfw.com - raw.githubusercontent.com
   - SS - raw.githubusercontent.com
-  - Trojan - raw.githubusercontent.com
-  - end-gfw.com - raw.githubusercontent.com1
   - SS - raw.githubusercontent.com1
+  - end-gfw.com - raw.githubusercontent.com1
+  - Trojan - raw.githubusercontent.com
   - Trojan - raw.githubusercontent.com1
   type: select
 - name: Github - junjun266/FreeProxyGo
   proxies:
   - VLESS - FreeProxyGo
   - VLESS - FreeProxyGo1
-  - SS - FreeProxyGo
-  - Trojan - FreeProxyGo
-  - Trojan - FreeProxyGo1
+  - VLESS - FreeProxyGo2
+  - VLESS - FreeProxyGo3
+  - VLESS - FreeProxyGo4
   type: select
 rule-providers: {}
 rules:
